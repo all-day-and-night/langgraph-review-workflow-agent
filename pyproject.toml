@@ -1,0 +1,55 @@
+[tool.poetry]
+name = "compliance-agent"
+version = "0.1.0"
+description = "광고 컴플라이언스 Chat Agent - 금융광고 정책 기반 소재 검토 시스템"
+authors = ["dev"]
+package-mode = false
+
+[tool.poetry.dependencies]
+python = ">=3.12,<3.14"
+fastapi = "^0.115"
+uvicorn = {version = "^0.34", extras = ["standard"]}
+sqlalchemy = {version = "^2.0", extras = ["asyncio"]}
+greenlet = "^3.0"
+psycopg = {version = "^3.2", extras = ["binary", "pool"]}
+alembic = "^1.14"
+pydantic-settings = "^2.7"
+pgvector = "^0.3"
+openai = "^2.26"
+streamlit = "^1.41"
+python-dotenv = "^1.0"
+httpx = "^0.28"
+langgraph = "^1.1.6"
+langchain = "^1.2.15"
+langchain-openai = "^1.1.12"
+langchain-core = "^1.2.28"
+langgraph-checkpoint-postgres = "^3.0.5"
+openinference-instrumentation-langchain = ">=0.1.59"
+opentelemetry-exporter-otlp = ">=1.39"
+opentelemetry-sdk = ">=1.39"
+sse-starlette = ">=2.0"
+
+[tool.poetry.group.dev.dependencies]
+pytest = "^8.3"
+pytest-asyncio = "^0.25"
+ruff = "^0.9"
+
+[build-system]
+requires = ["poetry-core"]
+build-backend = "poetry.core.masonry.api"
+
+[tool.ruff]
+target-version = "py312"
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "N", "W", "UP"]
+
+[tool.ruff.lint.per-file-ignores]
+"app/prompts/**" = ["E501"]
+"scripts/**" = ["E402"]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+testpaths = ["tests"]
+pythonpath = ["."]
